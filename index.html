@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday Amberly 🎂</title>
+<meta name="theme-color" content="#0b0a0c">
+<meta property="og:title" content="A little something for you, Amberly 🎂">
+<meta property="og:description" content="Tap to open your birthday gift.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎂</text></svg>">
+<meta name="claude:search" content="A dark, elegant birthday gift website with background music. The visitor taps a wax seal, blows out realistic flickering candles on a cake, then opens a letter, a polaroid photo wall and a song list where each song plays on tap. Black with gold and rose accents.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Quicksand:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== COLORS ===== */
+:root{--bg:#0b0a0c;--card:#17131a;--gold:#E8C27A;--rose:#E58FA5;--cream:#F5ECE6;--line:#2c2430}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;font-family:Quicksand,system-ui,sans-serif;color:var(--cream);display:grid;place-items:center;padding:20px;overflow-x:hidden;
+ background:radial-gradient(ellipse at 50% 0%,#2a1620 0,var(--bg) 60%) fixed}
+h1,h2{font-family:Caveat,cursive;color:var(--gold);line-height:1.05}
+h1{font-size:clamp(2.4rem,9vw,4.2rem)}h2{font-size:2.6rem;margin-bottom:14px}
+.screen{display:none;text-align:center;max-width:620px;width:100%}
+.screen.on{display:block;animation:pop .5s ease}
+@keyframes pop{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:none}}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+button:focus-visible{outline:3px dashed var(--gold);outline-offset:4px}
+.hint{font-family:Caveat;font-size:1.7rem;color:var(--rose);margin-top:10px}
+
+/* Envelope */
+.env{width:min(320px,85vw);aspect-ratio:3/2;margin:30px auto;position:relative;background:#1f1822;border:2px solid var(--gold);border-radius:8px;box-shadow:0 0 40px #e8c27a22}
+.env::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom right,transparent 50%,#2a2130 50.5%) left/50% 100% no-repeat,linear-gradient(to bottom left,transparent 50%,#2a2130 50.5%) right/50% 100% no-repeat}
+.seal{position:absolute;left:50%;top:42%;translate:-50% -50%;width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3a9ba,#a53a58);color:#fff;font:700 1.5rem Caveat;box-shadow:0 0 0 6px #e58fa533,0 0 24px #e58fa577;animation:beat 1.6s infinite}
+@keyframes beat{50%{scale:1.08}}
+
+/* Cake + candles */
+.cake{position:relative;width:240px;margin:90px auto 24px}
+.tier{height:78px;border-radius:12px 12px 6px 6px;position:relative;background:linear-gradient(#4a2a2e,#35201f);box-shadow:inset 0 -10px 18px #0006}
+.icing{position:absolute;top:-8px;left:-6px;right:-6px;height:30px;border-radius:16px;background:linear-gradient(#f7c6d1,#e58fa5);box-shadow:0 4px 0 #c1647c}
+.drip{position:absolute;top:14px;width:16px;height:26px;background:#e58fa5;border-radius:0 0 10px 10px}
+.plate{height:12px;width:290px;margin-left:-25px;background:linear-gradient(var(--gold),#9a7a3c);border-radius:8px}
+.candles{position:absolute;bottom:calc(100% - 4px);left:0;right:0;display:flex;justify-content:center;gap:40px}
+.candle{position:relative;width:15px;height:54px;padding:0;border-radius:3px;background:linear-gradient(90deg,#d9c9bd,#fff6ee 45%,#cdbbad)}
+.candle::before{content:"";position:absolute;inset:0;border-radius:3px;background:repeating-linear-gradient(-45deg,transparent 0 7px,#e58fa5aa 7px 11px)}
+.wick{position:absolute;left:50%;bottom:100%;width:2px;height:7px;background:#2a1a14;translate:-50% 0}
+.flame{position:absolute;left:50%;bottom:calc(100% + 5px);width:16px;height:30px;translate:-50% 0;transform-origin:50% 100%;
+ background:radial-gradient(ellipse at 50% 75%,#fff 8%,#ffe28a 30%,#ff9a3c 62%,transparent 72%);border-radius:50% 50% 50% 50%/65% 65% 35% 35%;
+ filter:blur(.4px);animation:flick .18s infinite alternate ease-in-out}
+.flame::after{content:"";position:absolute;left:50%;top:50%;width:90px;height:90px;translate:-50% -45%;border-radius:50%;
+ background:radial-gradient(circle,#ffb34755,transparent 65%);animation:glow .3s infinite alternate}
+.candle:nth-child(2) .flame{animation-duration:.14s}.candle:nth-child(3) .flame{animation-duration:.21s}
+@keyframes flick{0%{transform:scale(1,1) rotate(-4deg) skewX(2deg)}50%{transform:scale(.92,1.1) rotate(3deg)}100%{transform:scale(1.05,.95) rotate(-2deg) skewX(-3deg)}}
+@keyframes glow{to{opacity:.7;scale:.92}}
+.smoke{position:absolute;left:50%;bottom:calc(100% + 6px);width:6px;height:6px;border-radius:50%;background:#bbb8;filter:blur(3px);opacity:0}
+.candle.out .flame{display:none}
+.candle.out .smoke{animation:smoke 2.2s ease-out}
+@keyframes smoke{0%{opacity:.8;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(14px,-70px) scale(5)}}
+
+/* Menu / buttons */
+.menu{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:24px}
+.menu button,.back{background:var(--card);border:2px solid var(--gold);padding:12px 20px;border-radius:30px;font-weight:600;color:var(--gold);box-shadow:0 0 18px #e8c27a22;transition:transform .15s,background .15s}
+.menu button:hover,.back:hover{background:#241c27;transform:translateY(-2px)}
+.back{margin-top:22px}
+
+/* Letter */
+.letter{background:var(--card) repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);padding:28px 26px;border-radius:8px;border:1px solid var(--line);text-align:left;font-family:Caveat;font-size:1.6rem;line-height:32px;box-shadow:0 0 30px #e58fa522;max-height:62vh;overflow:auto}
+
+/* Photos */
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px}
+.polaroid{background:#f5ece6;color:#1b1418;padding:10px 10px 6px;box-shadow:0 8px 20px #000a}
+.polaroid:nth-child(odd){rotate:-3deg}.polaroid:nth-child(even){rotate:2deg}
+.polaroid img,.polaroid video{width:100%;aspect-ratio:1;object-fit:cover;background:#3a2a30;display:block}
+.polaroid p{font-family:Caveat;font-size:1.3rem;padding-top:4px}
+
+/* Songs */
+.songs{list-style:none;padding:0;display:grid;gap:12px;text-align:left}
+.song{width:100%;display:flex;gap:14px;align-items:center;background:var(--card);padding:14px 18px;border-radius:14px;border:2px solid var(--line);text-align:left;font-weight:600}
+.song .ic{font-size:1.3rem;color:var(--rose);width:24px}
+.song.playing{border-color:var(--gold);box-shadow:0 0 22px #e8c27a33}
+.song.playing .ic{color:var(--gold)}
+
+.confetti{position:fixed;top:-20px;width:9px;height:14px;pointer-events:none;animation:fall linear forwards;z-index:9}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.mute{position:fixed;right:14px;top:14px;width:42px;height:42px;border-radius:50%;background:var(--card);border:2px solid var(--line);z-index:10;font-size:1.1rem}
+@media (prefers-reduced-motion:reduce){.flame,.flame::after,.seal{animation:none!important}}
+
+.letter p{margin-bottom:32px;opacity:0}
+.letter b{color:var(--gold)}
+.screen.on .letter p{animation:rise .9s ease forwards}
+.letter p:nth-child(2){animation-delay:1s!important}.letter p:nth-child(3){animation-delay:2.2s!important}
+.letter p:nth-child(4){animation-delay:3.4s!important}.letter p:nth-child(5){animation-delay:4.4s!important}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.screen{position:relative;z-index:1}
+.spark{position:fixed;bottom:-10px;border-radius:50%;background:var(--gold);opacity:0;pointer-events:none;z-index:0;animation:up linear infinite}
+@keyframes up{10%{opacity:.8}100%{transform:translateY(-110vh);opacity:0}}
+.polaroid{cursor:zoom-in}
+.lb{position:fixed;inset:0;background:#000e;display:grid;place-items:center;z-index:30;padding:20px;cursor:zoom-out}
+.lb img,.lb video{max-height:88vh;max-width:100%;border:8px solid #f5ece6;border-radius:4px}
+@media (prefers-reduced-motion:reduce){.letter p{animation:none!important;opacity:1}.spark{display:none}}
+</style>
+</head>
+<body>
+<button class="mute" id="mute" aria-label="Mute music">🔊</button>
+
+<section class="screen on" id="s-env">
+  <h1>A little something<br>for you, Amberly…</h1>
+  <div class="env"><button class="seal" data-go="s-cake" aria-label="Open the envelope">open</button></div>
+  <p class="hint">tap the seal</p>
+</section>
+
+<section class="screen" id="s-cake">
+  <h1 id="cakeTitle">Oh, it’s your birthday! 🎉<br>Happy Birthday!</h1>
+  <p class="hint" id="wish">Make a wish…</p>
+  <div class="cake">
+    <div class="candles">
+      <button class="candle" aria-label="Blow out candle"><i class="wick"></i><i class="flame"></i><i class="smoke"></i></button>
+      <button class="candle" aria-label="Blow out candle"><i class="wick"></i><i class="flame"></i><i class="smoke"></i></button>
+      <button class="candle" aria-label="Blow out candle"><i class="wick"></i><i class="flame"></i><i class="smoke"></i></button>
+    </div>
+    <div class="tier"><div class="icing"></div>
+      <i class="drip" style="left:24px"></i><i class="drip" style="left:96px;height:34px"></i><i class="drip" style="left:168px"></i>
+    </div>
+    <div class="plate"></div>
+  </div>
+  <p class="hint" id="cakeHint">tap each candle to blow it out</p>
+  <div class="menu" id="menu" hidden>
+    <button data-go="s-letter">💌 Read my letter</button>
+    <button data-go="s-photos">📸 Our memories</button>
+    <button data-go="s-songs">🎶 Songs for you</button>
+  </div>
+</section>
+
+<section class="screen" id="s-letter">
+  <h2>Dear Amberly,</h2>
+  <div class="letter">
+    <p>Thanks for being the beauty in me.</p>
+    <p>May this birthday give you a lot of success, wealth and prosperity in your life, and a lot of sunshine.</p>
+    <p>You <b>DOCTOR!</b> You <b>PROBABLY!</b> You <b>RARE!</b> You, <b>THE DESIRABLE BEAUTY</b>.</p>
+    <p>Always smile like heaven.</p>
+    <p>— Dayyan</p>
+  </div>
+  <button class="back" data-go="s-cake">Back</button>
+</section>
+
+<section class="screen" id="s-photos">
+  <h2>Little moments</h2>
+  <div class="photos">
+    <figure class="polaroid"><video src="clip1.mp4" autoplay muted loop playsinline></video><p>that day we…</p></figure>
+    <figure class="polaroid"><video src="clip2.mp4" autoplay muted loop playsinline></video><p>that night</p></figure>
+    <figure class="polaroid"><img src="photo3.jpg" alt="Happy Birthday Amberly"><p>my favourite</p></figure>
+    <figure class="polaroid"><video src="clip4.mp4" autoplay muted loop playsinline></video><p>more to come</p></figure>
+  </div>
+  <button class="back" data-go="s-cake">Back</button>
+</section>
+
+<section class="screen" id="s-songs">
+  <h2>These remind me of you</h2>
+  <ul class="songs" id="songList"></ul>
+  <button class="back" data-go="s-cake">Back</button>
+</section>
+
+<script>
+/* ===== EDIT HERE ===== */
+const NAME = "Amberly";
+const MUSIC = {
+  birthday: "music/happy-birthday.mp3", // optional; a built-in tune plays if missing
+  letter:   "yt:v0Pn2G6_4dY",
+  photos:   "yt:GhQxrCrVSyw"
+};
+const SONGS = [
+  {title:"Arsu – Asim",             file:"yt:vUZn3L2hodI"},
+  {title:"Perfect – Ed Sheeran",    file:"yt:lygu3SvwRoE"},
+  {title:"Barf Si – Armaan Malik",  file:"yt:yFnli_mPTF4"}
+];
+
+/* ===== MUSIC ENGINE ===== */
+let bg = new Audio(), muted = false, synthStop = null, ctx = null;
+bg.loop = true;
+function stopAll(){ ytWant=null; bg.pause(); if(yt&&yt.pauseVideo) try{yt.pauseVideo()}catch(e){}; if(synthStop){synthStop();synthStop=null} }
+let yt=null, ytReady=false, ytWant=null;
+const ytBox=document.createElement('div');ytBox.style.cssText='position:fixed;left:-300px;bottom:0;width:200px;height:200px;pointer-events:none';
+ytBox.innerHTML='<div id="ytp"></div>';document.body.appendChild(ytBox);
+function loadYT(){ if(window.YT&&YT.Player) return initYT(); const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t);window.onYouTubeIframeAPIReady=initYT }
+function initYT(){ yt=new YT.Player('ytp',{height:'200',width:'200',playerVars:{playsinline:1,controls:0},events:{
+  onReady:()=>{ytReady=true;if(ytWant)playYT(ytWant)},
+  onStateChange:e=>{if(e.data===0){yt.seekTo(0);yt.playVideo()}},
+  onError:()=>{ if(ytWant) toast('https://www.youtube.com/watch?v='+ytWant) }}}) }
+function playYT(id){ ytWant=id; if(!yt){loadYT();return} if(!ytReady) return; yt.loadVideoById(id); }
+function toast(url){ let t=document.getElementById('toast'); if(!t){t=document.createElement('a');t.id='toast';t.target='_blank';
+  t.style.cssText='position:fixed;left:50%;bottom:18px;translate:-50% 0;background:#17131a;color:#E8C27A;border:2px solid #E8C27A;padding:10px 16px;border-radius:20px;z-index:20;text-decoration:none';document.body.appendChild(t)}
+  t.href=url;t.textContent='Tap to play this song on YouTube ▶'; setTimeout(()=>t.remove(),7000) }
+function play(src, loop=true){
+  stopAll(); if(muted) return;
+  if(src.startsWith('yt:')){ playYT(src.slice(3)); return }
+  bg.loop = loop; bg.src = src;
+  bg.onerror = ()=>{ if(src===MUSIC.birthday) synthHB() };
+  bg.play().catch(()=>{ if(src===MUSIC.birthday) synthHB() });
+}
+function synthHB(){           // built-in "Happy Birthday" tune, used if there is no mp3
+  if(muted) return;
+  ctx = ctx || new (window.AudioContext||window.webkitAudioContext)();
+  const N=[[392,.75],[392,.25],[440,1],[392,1],[523,1],[494,2],[392,.75],[392,.25],[440,1],[392,1],[587,1],[523,2],
+           [392,.75],[392,.25],[784,1],[659,1],[523,1],[494,1],[440,2],[698,.75],[698,.25],[659,1],[523,1],[587,1],[523,2]];
+  let t=ctx.currentTime+.1, stop=false; const B=.5;
+  N.forEach(([f,d])=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=f;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.25,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+d*B);
+    o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+d*B+.05);t+=d*B});
+  synthStop=()=>{stop=true;try{ctx.close()}catch(e){};ctx=null};
+}
+document.getElementById('mute').onclick=e=>{
+  muted=!muted; e.currentTarget.textContent=muted?'🔇':'🔊';
+  if(muted) stopAll(); else if(current) go(current);
+};
+
+/* ===== SCREENS ===== */
+let current='s-env', playingBtn=null;
+function go(id){
+  current=id;
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
+  scrollTo(0,0);
+  if(id==='s-cake') play(MUSIC.birthday,false);
+  else if(id==='s-letter') play(MUSIC.letter);
+  else if(id==='s-photos') play(MUSIC.photos);
+  else stopAll();           // songs screen: silent until she taps a song
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+
+/* Songs list */
+const list=document.getElementById('songList');
+SONGS.forEach(s=>{
+  const li=document.createElement('li'),b=document.createElement('button');
+  b.className='song';b.innerHTML='<span class="ic">▶</span><span></span>';b.lastChild.textContent=s.title;
+  b.onclick=()=>{
+    if(playingBtn===b){stopAll();b.classList.remove('playing');b.firstChild.textContent='▶';playingBtn=null;return}
+    if(playingBtn){playingBtn.classList.remove('playing');playingBtn.firstChild.textContent='▶'}
+    playingBtn=b;b.classList.add('playing');b.firstChild.textContent='❚❚';play(s.file);
+  };
+  li.appendChild(b);list.appendChild(li);
+});
+
+/* Candles */
+document.querySelectorAll('.candle').forEach(c=>c.onclick=()=>{
+  c.classList.add('out');
+  if(!document.querySelector('.candle:not(.out)')){
+    document.getElementById('cakeTitle').textContent='Happy Birthday, '+NAME+'! 🎂';
+    document.getElementById('wish').textContent='I hope your wish comes true ✨';
+    document.getElementById('cakeHint').textContent='open your surprises';
+    document.getElementById('menu').hidden=false;confetti();
+  }
+});
+function confetti(){const cols=['#E8C27A','#E58FA5','#F5ECE6','#c1647c','#fff'];
+  for(let i=0;i<90;i++){const d=document.createElement('div');d.className='confetti';
+    d.style.left=Math.random()*100+'vw';d.style.background=cols[i%5];
+    d.style.animationDuration=2+Math.random()*2+'s';d.style.animationDelay=Math.random()*.6+'s';
+    document.body.appendChild(d);setTimeout(()=>d.remove(),5000)}}
+
+/* Sparkles + tap-to-enlarge */
+for(let i=0;i<26;i++){const e=document.createElement('i');e.className='spark';const z=2+Math.random()*3;
+  e.style.cssText+=`left:${Math.random()*100}vw;width:${z}px;height:${z}px;animation-duration:${8+Math.random()*10}s;animation-delay:${-Math.random()*14}s`;document.body.appendChild(e)}
+document.querySelectorAll('.polaroid').forEach(f=>f.onclick=()=>{
+  const m=f.querySelector('img,video').cloneNode(true),o=document.createElement('div');o.className='lb';
+  if(m.tagName==='VIDEO'){m.muted=true;m.play()}o.appendChild(m);o.onclick=()=>o.remove();document.body.appendChild(o)});
+</script>
+</body>
+</html>
